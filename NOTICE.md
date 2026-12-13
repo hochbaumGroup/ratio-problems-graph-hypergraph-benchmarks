@@ -6,7 +6,7 @@ Copyright © 2026 Dorit S. Hochbaum.
 
 Dorit S. Hochbaum has selected the **MIT License** for the original, independently authored 2026 benchmark-generation code, validation scripts, experiment orchestration, and explanatory documentation **for which she holds copyright**. The license text is in [`LICENSES/MIT_2026_Benchmark_LICENSE.txt`](LICENSES/MIT_2026_Benchmark_LICENSE.txt).
 
-This license grant applies **only** to the original 2026 material owned by Dorit S. Hochbaum. It does not override existing licenses or grant rights to redistribute, modify, or use other people's works. Review file headers, provenance records, and accompanying notices to determine which license applies to any particular file. Synthetic datasets and archived inputs with uncertain underlying ownership or separate terms should be evaluated individually before public release.
+This license grant applies **only** to the original 2026 material owned by Dorit S. Hochbaum. It does not override existing licenses or grant rights to redistribute, modify, or use other people's works. Review file headers, provenance records, and accompanying notices to determine which license applies to any particular file. Original synthetic benchmark datasets included in the explicit whitelist at [`manifests/cc_by_4_0_synthetic_data.csv`](manifests/cc_by_4_0_synthetic_data.csv) have **a separate CC BY 4.0 license**; see [`LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md`](LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md). Other archived inputs with uncertain provenance or separate terms remain excluded from this grant and require review before public release.
 
 ## Existing IPC software
 
@@ -20,7 +20,7 @@ Some included source material is subject to separate third-party licenses. For e
 
 ## Benchmark inputs and external datasets
 
-The repository contains newly generated synthetic experiment inputs and archived pre-existing inputs. Licensing the original 2026 generation scripts under MIT does not automatically relicense all archived inputs or their sources. The original Walmart Trips and Trivago Clicks source archives are not distributed here; obtain them separately from their providers subject to the providers' terms.
+The 68 identified original synthetic data files in [`manifests/cc_by_4_0_synthetic_data.csv`](manifests/cc_by_4_0_synthetic_data.csv) are made available under **CC BY 4.0** as described in [`LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md`](LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md). The eight archived older QKP inputs and real-dataset-derived records are **not** included in that license grant until their provenance and rights are confirmed. The original Walmart Trips and Trivago Clicks source archives are not distributed here; obtain them separately from their providers subject to their terms.
 
 ## Accompanying paper
 
