@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the corresponding paper and this reproducibility package."
+title: "Ratio Problems on Graphs and Hypergraphs: Reproducibility Package"
+authors:
+  - family-names: "Hochbaum"
+    given-names: "Dorit S."
+repository-code: "https://github.com/hochbaumGroup/ratio-problems-graph-hypergraph-benchmarks"
