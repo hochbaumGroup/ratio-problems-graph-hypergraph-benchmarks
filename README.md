@@ -1,8 +1,13 @@
 # Ratio problems on graphs and hypergraphs: reproducibility package
 
-**Proposed destination (not yet uploaded):** `hochbaumGroup/ratio-problems-graph-hypergraph-benchmarks`
+Companion reproducibility repository for:
 
-Companion research package for *Faster Algorithms for Ratio Problems on Graphs and Hypergraphs*.
+Dorit S. Hochbaum.
+"Faster Algorithms for Ratio Problems on Graphs and Hypergraphs."
+ICAART 2027, to appear.
+
+Repository:
+https://github.com/hochbaumGroup/ratio-problems-graph-hypergraph-benchmarks
 
 Includes **actual benchmark input files** and preserved raw result tables for four
 synthetic experiment families, source code for their original generators and
@@ -86,3 +91,4 @@ verified. The original real-data README was preserved in the experiment folder.
 coauthor credits, `CITATION.cff`, a repository-wide license only where rights
 permit, and a GitHub Release linked to a Zenodo DOI. Do not publish this
 prototype package unchanged without checking third-party source and data terms.
+
