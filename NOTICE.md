@@ -1,29 +1,33 @@
 # Copyright, licenses, and attribution
 
-## Original 2026 benchmark and reproducibility materials
+## Original benchmark and reproducibility contributions (2026)
 
-Copyright © 2026 Dorit S. Hochbaum. All rights reserved.
+Copyright © 2026 Dorit S. Hochbaum.
 
-This notice applies **only to original material authored for the 2026 benchmark and reproducibility package**, to the extent that Dorit S. Hochbaum owns that material. Examples include new explanatory documentation, independently written benchmark-generation and validation scripts, experiment orchestration, and result summaries. It does not supersede the notices or terms attached to pre-existing or third-party works incorporated into this repository.
+Dorit S. Hochbaum has selected the **MIT License** for the original, independently authored 2026 benchmark-generation code, validation scripts, experiment orchestration, and explanatory documentation **for which she holds copyright**. The license text is in [`LICENSES/MIT_2026_Benchmark_LICENSE.txt`](LICENSES/MIT_2026_Benchmark_LICENSE.txt).
 
-A license for reusing the original 2026 material has **not yet been selected**. A copyright notice alone does not grant permission to redistribute, modify, or commercially use that material. See the repository's licenses and, when adopted, a separate license expressly scoped to the new material.
+This license grant applies **only** to the original 2026 material owned by Dorit S. Hochbaum. It does not override existing licenses or grant rights to redistribute, modify, or use other people's works. Review file headers, provenance records, and accompanying notices to determine which license applies to any particular file. Synthetic datasets and archived inputs with uncertain underlying ownership or separate terms should be evaluated individually before public release.
 
 ## Existing IPC software
 
 Copyright © 2024 The Regents of the University of California. All rights reserved.
 
-The original IPC implementation and its covered modifications remain subject to the UC Regents license included at [`LICENSES/UC_Regents_IPC_LICENSE.md`](LICENSES/UC_Regents_IPC_LICENSE.md), as well as license notices distributed with the individual source directories. All required original notices must remain intact. This notice does not relicense that software under the 2026 copyright.
+The original IPC implementation and code governed by its license remain subject to the UC Regents license included at [`LICENSES/UC_Regents_IPC_LICENSE.md`](LICENSES/UC_Regents_IPC_LICENSE.md), together with license notices in the relevant source directories. **The 2026 MIT grant does not relicense this software or modifications subject to its terms.** Preserve all applicable original notices.
 
 ## Third-party software
 
-Some included source material is governed by separate third-party notices. For example, the MIT license accompanying specified Julia code states copyright © 2023 Yufan Huang; see [`experiments/real/src/JULIA_LICENSE.txt`](experiments/real/src/JULIA_LICENSE.txt). Preserve the applicable license and attribution for each such component. Other included dependencies or source files may have different terms; review their headers and accompanying licenses before publication.
+Some included source material is subject to separate third-party licenses. For example, specified Julia code carries an MIT notice with copyright © 2023 Yufan Huang; see [`experiments/real/src/JULIA_LICENSE.txt`](experiments/real/src/JULIA_LICENSE.txt). Preserve this notice and all other applicable notices in individual source files. The fact that a third-party component is MIT-licensed does not transfer its copyright to Dorit S. Hochbaum.
 
-## Benchmark inputs and outside datasets
+## Benchmark inputs and external datasets
 
-The repository contains newly generated synthetic experiment inputs, as well as some archived pre-existing inputs. Their inclusion does not imply that every underlying generator, dataset, or component is owned by Dorit S. Hochbaum. The original Walmart Trips and Trivago Clicks source archives are not distributed with this package; obtain them separately from their providers under the providers' terms.
+The repository contains newly generated synthetic experiment inputs and archived pre-existing inputs. Licensing the original 2026 generation scripts under MIT does not automatically relicense all archived inputs or their sources. The original Walmart Trips and Trivago Clicks source archives are not distributed here; obtain them separately from their providers subject to the providers' terms.
 
 ## Accompanying paper
 
 Dorit S. Hochbaum. *Faster Algorithms for Ratio Problems on Graphs and Hypergraphs*. ICAART 2027, to appear.
 
-The manuscript citation, repository authorship, and the applicable copyright or software license for each component are distinct matters. Please also consult `CITATION.cff` for the repository citation.
+The manuscript citation, repository authorship, and component-specific licensing are distinct matters. See `CITATION.cff` for repository citation metadata.
+
+## Publication check
+
+Before making the repository public, confirm the copyright ownership and license of each included script, third-party component, and archived input. Add clear per-file SPDX headers (`SPDX-License-Identifier: MIT`) to independently authored 2026 source files only after verifying that they are eligible for the MIT grant; do not add them to UC Regents-licensed or third-party source files.
