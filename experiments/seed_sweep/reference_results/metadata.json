@@ -1,0 +1,14 @@
+{
+  "n": 6000,
+  "m": 30000,
+  "unique_hyperedges": 30000,
+  "incidences": 103593,
+  "planted_cluster_size": 800,
+  "hyperedge_inside_cluster_probability": 0.6,
+  "seed_order_rng": 83303,
+  "hyperedge_rng": 20261018,
+  "repetitions": 3,
+  "machine": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "comparison": "IPC global vs repeated global vs independently reconstructed HGV Algorithm 2 (local); wall-clock includes complete input file load",
+  "graph_fixed_across_all_sweeps": true
+}

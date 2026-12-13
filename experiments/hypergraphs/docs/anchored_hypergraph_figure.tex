@@ -1,0 +1,53 @@
+% Requires \usepackage{tikz} and \usetikzlibrary{arrows.meta,positioning,calc}
+% A schematic: only representative hyperedge--vertex incidences are drawn.
+\begin{tikzpicture}[
+  >=Latex,
+  every node/.style={font=\small},
+  endpoint/.style={circle,draw=black,line width=.65pt,minimum size=8mm,inner sep=1pt},
+  internal/.style={circle,draw=black,line width=.6pt,minimum size=8mm,inner sep=1pt},
+  edgecap/.style={font=\scriptsize,fill=white,inner sep=1.1pt},
+  link/.style={-{Latex[length=2mm]},thin},
+  incidence/.style={-{Latex[length=2mm]},thin,black!75}
+]
+  \node[endpoint] (s) at (0,0) {$s$};
+  \node[endpoint] (t) at (11.4,0) {$t$};
+
+  \node[internal] (e1) at (2.85,2.3) {$e_1$};
+  \node[internal] (e2) at (2.85,.25) {$e_2$};
+  \node[internal] (em) at (2.85,-2.2) {$e_m$};
+  \node at (2.85,-.85) {$\vdots$};
+
+  \node[internal] (r1) at (6.5,2.35) {$r_1$};
+  \node[internal] (r2) at (6.5,.85) {$r_2$};
+  \node[internal] (u1) at (6.5,-.9) {$v_1$};
+  \node[internal] (u2) at (6.5,-2.4) {$v_2$};
+
+  % Distinguish the seed nodes from the penalized nodes.
+  \draw[dashed,rounded corners=3pt,black!55] (5.91,.42) rectangle (7.09,2.81);
+  \draw[dashed,rounded corners=3pt,black!55] (5.91,-2.84) rectangle (7.09,-.46);
+  \node[font=\small] at (6.5,3.14) {$R$};
+  \node[font=\small] at (6.5,-3.16) {$\bar R$};
+  \node[font=\small] at (2.85,3.2) {Hyperedge nodes};
+
+  % Constant-capacity source arcs.
+  \draw[link] (s) -- (e1) node[edgecap,pos=.58,above] {$b_{e_1}$};
+  \draw[link] (s) -- (e2) node[edgecap,pos=.57,above] {$b_{e_2}$};
+  \draw[link] (s) -- (em) node[edgecap,pos=.58,below] {$b_{e_m}$};
+
+  % Example incidence arcs. All e->v arcs have infinite capacity.
+  \draw[incidence] (e1) -- (r1);
+  \draw[incidence] (e1) -- (r2);
+  \draw[incidence] (e2) -- (r2);
+  \draw[incidence] (e2) -- (u1) node[edgecap,pos=.59,below] {$\infty$};
+  \draw[incidence] (em) -- (u1);
+  \draw[incidence] (em) -- (u2);
+
+  % Parametric vertex costs.
+  \draw[link] (r1) -- (t) node[edgecap,pos=.53,above] {$\lambda q_{r_1}$};
+  \draw[link] (r2) -- (t) node[edgecap,pos=.50,above] {$\lambda q_{r_2}$};
+  \draw[link] (u1) -- (t) node[edgecap,pos=.51,below] {$\lambda q_{v_1}+\frac{\varepsilon}{2}d_{v_1}$};
+  \draw[link] (u2) -- (t) node[edgecap,pos=.51,below] {$\lambda q_{v_2}+\frac{\varepsilon}{2}d_{v_2}$};
+
+  \node[font=\scriptsize,align=center,black!70] at (4.58,-3.65)
+   {An arc $(e,v)$ of capacity $\infty$ is included for every incidence $v\in e$.};
+\end{tikzpicture}

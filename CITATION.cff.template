@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the versioned software/data release and the corresponding paper."
+title: "Ratio Problems on Graphs and Hypergraphs: Reproducibility Package"
+authors:
+  - name: "[Replace with approved contributor or institution name]"
+version: "1.0.0"
+date-released: "[YYYY-MM-DD]"
+# Add exact DOI after Zenodo issues it; verify author list before renaming to CITATION.cff.

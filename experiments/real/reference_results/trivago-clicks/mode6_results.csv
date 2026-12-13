@@ -1,0 +1,3 @@
+instance,mode,epsilon,n,m,seed_size,rank_scale,algorithm,trial,time_s,reported_objective,independent_objective,unpenalized_density,selected_vertices,selected_hyperedges,penalty
+real/trivago-clicks/instances/mode6_eps1_1_seed200.txt,6,1.0,172738,220971,200,12252240,JULIA_GADGET_CPP,0,1.2197384099999908,1.5,1.5,1.5,4,6,0
+real/trivago-clicks/instances/mode6_eps1_1_seed200.txt,6,1.0,172738,220971,200,12252240,JULIA_GADGET_CPP,1,1.281013054000141,1.5,1.5,1.5,4,6,0

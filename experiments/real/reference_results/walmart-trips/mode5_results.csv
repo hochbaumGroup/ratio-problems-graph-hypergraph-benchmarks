@@ -1,0 +1,5 @@
+instance,mode,epsilon,n,m,seed_size,rank_scale,algorithm,trial,time_s,reported_objective,independent_objective,unpenalized_density,selected_vertices,selected_hyperedges,penalty
+real/walmart-trips/instances/mode5_eps1_1_seed200.txt,5,1.0,87380,65351,200,2,JULIA_GADGET_CPP,0,0.617318381999894,0.8571428571429,0.8571428571428571,0.8571428571428571,7,6,0
+real/walmart-trips/instances/mode5_eps1_1_seed200.txt,5,1.0,87380,65351,200,2,IPC,0,0.20666167400008817,0.857142857143,0.8571428571428571,0.8571428571428571,7,6,0
+real/walmart-trips/instances/mode5_eps1_1_seed200.txt,5,1.0,87380,65351,200,2,JULIA_GADGET_CPP,1,0.5870101900000009,0.8571428571429,0.8571428571428571,0.8571428571428571,7,6,0
+real/walmart-trips/instances/mode5_eps1_1_seed200.txt,5,1.0,87380,65351,200,2,IPC,1,0.1719618030001584,0.857142857143,0.8571428571428571,0.8571428571428571,7,6,0

@@ -1,0 +1,21 @@
+c Incremental cut procedure for maximum subgraph density
+c n=80 m=350
+c Initial lambda = -2.73438
+c Iteration 0
+c Computing mincut for lambda = -2.73438
+C(S,S) - lambda * q(S) = 237.281640
+c Iteration 1
+c Updating capacities for lambda = 0.30770
+C(S,S) - lambda * q(S) = 59.230400
+c Iteration 2
+c Updating capacities for lambda = 1.54167
+C(S,S) - lambda * q(S) = 11.916580
+c Iteration 3
+c Updating capacities for lambda = 2.00000
+C(S,S) - lambda * q(S) = 0.000000
+
+c Optimal solution found: density* = 2.00000
+c C(S, S) + U(S) = 52, q(S) = 26
+
+c To dump the list of nodes in the densest subgraph into
+c a file, use option "--dumpDensest FILE"

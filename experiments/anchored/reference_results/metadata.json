@@ -1,0 +1,18 @@
+{
+  "comparison": "IPC original C vs independently implemented C++ INC-NO-NEST-COMPACT baseline",
+  "not_original_julia": true,
+  "graph_specialization_only": true,
+  "problem5_and_problem6_same_when_rank2": true,
+  "software": {
+    "ipc": "bin/IPC-DSP",
+    "inc": "bin/inc_no_nest_compact_problem7"
+  },
+  "source_algorithm": "Huang et al. density improvement oracle per iteration, Boost push-relabel, compact symmetric network; no contraction/continuation",
+  "timing": "subprocess end-to-end timing includes file input, execution, cleanup; process warmups prior to benchmark",
+  "scale": "epsilon rational by numerator/denominator scaling as in run_benchmark.py",
+  "median_slowdown": 8.304368960588151,
+  "number_tested": 15,
+  "matches": 15,
+  "exhaustive_validation_cases": 230,
+  "max_validation_abs_error": 9.090909090847532e-06
+}

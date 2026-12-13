@@ -1,0 +1,274 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx,enumitem}
+\usepackage{xcolor,hyperref,url,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{3}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Graph and hypergraph benchmark provenance}
+\rhead{Technical companion note}
+\cfoot{\thepage}
+\newcommand{\ro}{\rho}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\tpath}[1]{\texttt{\detokenize{#1}}}
+\title{\bfseries Graph and Hypergraph Benchmark Generation,\newline Data Provenance, and Reproducibility\\[2pt]
+\large A standalone technical companion to \emph{Faster Algorithms for Ratio Problems on Graphs and Hypergraphs}}
+\author{Working methods note --- author list to be confirmed}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document defines the actual data-generation procedures underlying the computational study of incremental parametric cut (IPC) on graph and hypergraph ratio objectives. It distinguishes: (i) 15 random and planted anchored graph benchmarks with optional nonunit vertex-denominator weights; (ii) 13 ratio quadratic-knapsack (QKP) inputs, including a separate \emph{Planted (12,000)} generator; (iii) 14 synthetic anchored hypergraphs; (iv) one 6,000-vertex hypergraph used in 28 nested seed-size configurations; and (v) two independently sourced real hypergraphs. Precise generator parameters, pseudorandom seeds, data formats, scaling, available input files, checksums, and limitations are recorded. The four synthetic benchmark families have 70 experimental input files, in addition to four small hypergraph test fixtures; a companion repository starter verifies all 74 stored input hashes and re-generates 62 constructed input files byte-for-byte. We provide a practical repository and archival protocol for independently repeating the experiments without equating a reconstructed repeated-cut baseline with the original published Julia implementation.
+\end{abstract}
+
+\section{Purpose and scope}
+This is a \emph{methods-and-data companion}, not an alternative algorithmic paper. The related paper studies monotone ratio problems and compares complete implementations of IPC and reconstructed alternatives \cite{hochbaum2024,hgv2024}. The present note identifies exactly how each graph or hypergraph input was constructed and how it can be recovered. Here \emph{planted} means that the generator inserts a designated high-interaction region before adding background random interactions. It does \emph{not} assert that the designated region is an exact optimum of the ratio objective or that the algorithms were assessed by community-recovery accuracy.
+
+We inspected the actual Python generators and data archives bundled with the benchmark experiments, rather than inferring model parameters from table labels. Relevant source files are \tpath{run_benchmark.py} (anchored graphs), \tpath{run_comparison.py} (QKP), \tpath{bench.py} (anchored hypergraphs), \tpath{seed_sweep.py} (seed-size tests), and \tpath{preprocess_real.py} (Cornell data). The files and their independently computed SHA-256 hashes appear in the accompanying release-staging package. The source archives are identified by their archived checksums in \tpath{manifests/source_archive_sha256.csv}.
+
+\section{Objectives, notation, and the meaning of \texorpdfstring{$q$}{q}}
+Let $G=(V,E)$ be an undirected graph with positive edge weights $w_{ij}$, optional signed vertex rewards $r_i$, and positive denominator weights $q_i$. The QKP graph objective is
+\begin{equation}\label{eq:qkp}
+\max_{\emptyset\ne S\subseteq V}\quad
+\ro_{\rm QKP}(S)=\frac{\displaystyle\sum_{\{i,j\}\in E:i,j\in S}w_{ij}+\sum_{i\in S}r_i}{\displaystyle\sum_{i\in S}q_i}.
+\end{equation}
+For the anchored graph cases, $R\subseteq V$ is a nonempty fixed seed set, $d_i=\sum_{j:\{i,j\}\in E}w_{ij}$, and $C(S,S)$ counts the weight of each edge induced by $S$ \emph{once}. The objective is
+\begin{equation}\label{eq:anchored}
+\max_{\emptyset\ne S\subseteq V}\quad
+\ro_{\rm A}(S)=\frac{C(S,S)-\frac{\varepsilon}{2}\sum_{i\in S\setminus R}d_i}{\sum_{i\in S}q_i}.
+\end{equation}
+For rank-two hyperedges, the ordinary-volume and fractional-volume anchored variants in \cite{hgv2024} coincide at the same $\varepsilon$.
+
+The notation ``(q)'' in the anchored graph table means that the generator draws \emph{nonunit denominator weights} $q_i\sim\mathrm{Uniform}\{1,2,3,4\}$ independently from its pseudorandom stream. Without ``(q)'', all $q_i=1$, and the denominator is $|S|$. All graph categories --- Random, Random (q), Planted, and Planted (q) --- already have random positive \emph{edge weights}; ``(q)'' does not describe those weights. The QKP table uses the equivalent label ``Weighted $q$'' when nonunit vertex-denominator weights are enabled.
+
+\section{The 15 anchored-density graph benchmarks}
+\subsection{Random graphs}
+For prescribed $(n,m)$ and pseudorandom seed $s$, the script initializes Python's \tpath{random.Random(s)}. It repeatedly samples a pair $(a,b)$ uniformly from $\{0,\ldots,n-1\}^2$, discards self-pairs, sorts its endpoints, and inserts it into a set until there are exactly $m$ distinct undirected edges. Consequently, the unweighted simple graph is a fixed-edge-count $G(n,m)$ sample. The sorted distinct edges then receive independent integer weights generated by the same pseudorandom stream with \tpath{randint(1,4)}. The samples are generated anew for each row's seed; entries with equal $(n,m)$ need not have identical edge sets.
+
+\subsection{Planted graphs}
+Let $P=\{0,\ldots,k-1\}$ and
+\begin{equation}\label{eq:kanchor}
+k=\max\left\{12,\min\left\{110,\left\lfloor\frac{n}{12}\right\rfloor\right\}\right\}.
+\end{equation}
+The generator independently inserts each candidate pair from $P$ with probability $p_{\rm plant}=0.48$. It then adds uniformly sampled background pairs, rejecting self-pairs and duplicates, until there are $m$ distinct edges in total. Finally each edge is given an integer weight from $\{1,2,3,4\}$ in sorted-edge order. The background stage may add \emph{additional} edges inside $P$; therefore $0.48$ describes the initial Bernoulli insertion process, not the final measured induced-edge density. Planted set sizes are $12$ for $n=80$, $29$ for $n=350$, and $110$ for $n\in\{1500,4000,10000\}$.
+
+\subsection{Anchors, denominator weights, rational scaling, and seeds}
+For a specified anchor fraction $\alpha$, the random-graph branch chooses a uniformly sampled set $R$ of size $\max\{1,\lfloor n\alpha\rfloor\}$. The planted-graph branch starts with vertices $\{0,1,2,3,4\}\subseteq P$ and then adds random distinct vertices to obtain $|R|=\max\{5,\lfloor n\alpha\rfloor\}$. In either branch anchor selection is performed with a \emph{different} pseudorandom stream initialized as \tpath{random.Random(s+9991)}. Denominator weights are then $q_i=1$ when the (q) option is off, or are sampled using \tpath{randint(1,4)} with that same anchor/weight stream when it is on. Thus for planted graphs the anchor intersects $P$ by construction.
+
+To write the rational $\varepsilon=a/b$ in an integer-only graph input, the source uses $L=2b$ and serializes
+\begin{equation}\label{eq:scale}
+w_{ij}^{\rm file}=Lw_{ij},\qquad q_i^{\rm file}=Lq_i,\qquad
+r_i^{\rm file}=\begin{cases}-a\,d_i,&i\notin R,\\0,&i\in R.\end{cases}
+\end{equation}
+Dividing the resulting numerator by the scaled denominator cancels $L$ and recovers exactly \eqref{eq:anchored}. The file has the header \tpath{n m}, followed by $n$ lines \tpath{q_i r_i}, then $m$ lines \tpath{u v weight}, with 1-based endpoints $u<v$. The parameter name \tpath{seed} in filenames such as \tpath{seed15} indicates the \emph{anchor percentage} (15\%), not the RNG seed. The actual RNG seeds are 91--105.
+
+\begingroup\scriptsize
+\begin{longtable}{@{}p{5.15cm}rrccrrrc@{}}
+\caption{Complete anchored-graph benchmark matrix. R=random, P=planted. Columns $|R|$ and $k$ are the anchor size and planted-set size; $q$ indicates nonunit vertex denominators. RNG seed appears last.} \label{tab:anchor-matrix}\\
+\toprule
+Instance filename (without .txt) & $n$ & $m$ & Type & $\varepsilon$ & $|R|$ & $k$ & $q$ & RNG \\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\footnotesize Table \thetable\ continued}\\\toprule
+Instance filename & $n$ & $m$ & Type & $\varepsilon$ & $|R|$ & $k$ & $q$ & RNG \\
+\midrule\endhead
+random\_n80\_eps0\_seed25\_q0 & 80 & 350 & R & $0$ & 20 & -- & no & 91 \\
+random\_n80\_eps1\_seed25\_q0 & 80 & 350 & R & $1$ & 20 & -- & no & 92 \\
+planted\_n80\_eps2\_seed15\_q1 & 80 & 350 & P & $2$ & 12 & 12 & yes & 93 \\
+random\_n350\_eps1of2\_seed15\_q0 & 350 & 2000 & R & $\frac{1}{2}$ & 52 & -- & no & 94 \\
+random\_n350\_eps1\_seed15\_q1 & 350 & 2000 & R & $1$ & 52 & -- & yes & 95 \\
+planted\_n350\_eps2\_seed8\_q0 & 350 & 2000 & P & $2$ & 28 & 29 & no & 96 \\
+random\_n1500\_eps1of2\_seed20\_q0 & 1500 & 9000 & R & $\frac{1}{2}$ & 300 & -- & no & 97 \\
+planted\_n1500\_eps1\_seed8\_q0 & 1500 & 9000 & P & $1$ & 120 & 110 & no & 98 \\
+planted\_n1500\_eps2\_seed5\_q1 & 1500 & 9000 & P & $2$ & 75 & 110 & yes & 99 \\
+random\_n4000\_eps1\_seed20\_q1 & 4000 & 24000 & R & $1$ & 800 & -- & yes & 100 \\
+planted\_n4000\_eps1of2\_seed10\_q0 & 4000 & 24000 & P & $\frac{1}{2}$ & 400 & 110 & no & 101 \\
+planted\_n4000\_eps2\_seed3\_q1 & 4000 & 24000 & P & $2$ & 120 & 110 & yes & 102 \\
+random\_n10000\_eps1of2\_seed20\_q0 & 10000 & 60000 & R & $\frac{1}{2}$ & 2000 & -- & no & 103 \\
+planted\_n10000\_eps1\_seed5\_q1 & 10000 & 60000 & P & $1$ & 500 & 110 & yes & 104 \\
+planted\_n10000\_eps2\_seed3\_q0 & 10000 & 60000 & P & $2$ & 300 & 110 & no & 105 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{The separate QKP Planted (12,000) experiment}
+The QKP experiments use the objective \eqref{eq:qkp} and \emph{another} generator from \tpath{run_comparison.py}; their ``planted'' label does not refer to \eqref{eq:kanchor} or to probability $0.48$.
+
+For a QKP instance with $n$ vertices and $m$ edges, the script initializes \tpath{random.Random(s)} and, when \tpath{kind='planted'}, chooses
+\begin{equation}\label{eq:kqkp}
+k_{\rm QKP}=\min\left\{120,\max\left\{20,\left\lfloor\frac{n}{30}\right\rfloor\right\}\right\}.
+\end{equation}
+Every pair of the \emph{first} $k_{\rm QKP}$ vertices is inserted independently with probability $0.25$. Uniformly sampled background pairs are then added until exactly $m$ distinct edges are present. The generator writes $n$ vertex lines \tpath{q_i r_i} and $m$ sorted edge lines \tpath{u v w_ij}. When the weighted-denominator option is enabled, $q_i$ is uniformly sampled from $\{1,2,3,4\}$; otherwise $q_i=1$. When signed rewards are enabled, $r_i$ is uniformly sampled from $\{-5,-4,\ldots,8\}$; otherwise $r_i$ is uniformly sampled from $\{0,1,\ldots,7\}$. Positive edge weights are generated from $\{1,2,\ldots,7\}$. In contrast with the anchored generator, the QKP script uses \emph{one} PRNG stream for graph edges, vertex attributes, and edge weights.
+
+For the row \emph{Planted (12,000)} the exact parameters are
+\[
+\begin{aligned}
+n&=12000,\quad m=75000,\quad s=7774,\quad k_{\rm QKP}=120,\\
+p_{\rm plant}&=0.25,\quad q_i\in\{1,2,3,4\},\quad r_i\in\{-5,\ldots,8\}.
+\end{aligned}
+\]
+The archived input has 1,826 induced edges among vertices 1--120 \emph{after} the background fill. Its graph is not the same as the anchored Planted (q) family; in particular the QKP plant does not rely on an anchor set $R$ or a locality parameter $\varepsilon$.
+
+The source script \emph{generates five new instances}: \tpath{problem7_global_5000} ($s=7771$), \tpath{problem7_signed_8000} ($s=7772$), \tpath{problem7_weighted_q_8000} ($s=7773$), \tpath{problem7_planted_12000} ($s=7774$), and \tpath{problem7_signed_20000} ($s=7775$). The other eight input files in the archived 13-instance comparison already existed in the \tpath{instances/} directory. Their exact bytes and checksums are preserved; no generating program for those \emph{eight preexisting files} was found in the inspected QKP package. We therefore claim file-level reproduction, but not generation-rule recovery, for those eight files.
+
+\begingroup\scriptsize
+\begin{longtable}{@{}p{6.3cm}rrlccc@{}}
+\caption{All 13 QKP benchmark inputs. A ``generated'' row has a documented script and RNG seed; an ``archived'' row has a preserved input and checksum but no generator identified in this package. The $q$ and $r$ columns display the actual minimum--maximum values in the stored files, not inferred generating distributions.} \label{tab:qkp-matrix}\\
+\toprule
+Input file (without .txt) & $n$ & $m$ & Provenance & $q$ range & $r$ range & RNG \\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable\ continued}\\\toprule
+Input file & $n$ & $m$ & Provenance & $q$ range & $r$ range & RNG \\
+\midrule\endhead
+extended\_weighted\_q\_100 & 100 & 450 & archived & 1--7 & -6--8 & -- \\
+extended\_weighted\_q\_500 & 500 & 2500 & archived & 1--7 & -6--8 & -- \\
+obs2\_signed\_100 & 100 & 450 & archived & 1--1 & -6--8 & -- \\
+obs2\_signed\_500 & 500 & 2500 & archived & 1--1 & -6--8 & -- \\
+p7\_100 & 100 & 450 & archived & 1--1 & 0--5 & -- \\
+p7\_2000 & 2000 & 12000 & archived & 1--1 & 0--5 & -- \\
+p7\_500 & 500 & 2500 & archived & 1--1 & 0--5 & -- \\
+p7\_small & 8 & 13 & archived & 1--1 & 0--5 & -- \\
+problem7\_global\_5000 & 5000 & 32000 & generated & 1--1 & 0--7 & 7771 \\
+problem7\_signed\_8000 & 8000 & 45000 & generated & 1--1 & -5--8 & 7772 \\
+problem7\_weighted\_q\_8000 & 8000 & 45000 & generated & 1--4 & -5--8 & 7773 \\
+problem7\_planted\_12000 & 12000 & 75000 & generated & 1--4 & -5--8 & 7774 \\
+problem7\_signed\_20000 & 20000 & 115000 & generated & 1--1 & -5--8 & 7775 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{The 14 synthetic anchored-hypergraph benchmarks}
+Let $H=(V,\EE)$ be a hypergraph, with edge benefit $b_e>0$ for every hyperedge $e$, and denominator vertex weights $q_v>0$. Put $F(S)=\sum_{e\subseteq S}b_e$, $d_v=\#\{e:v\in e\}$, and $\bar d_v=\sum_{e\ni v}1/|e|$. The two tested objectives are
+\begin{align}
+\ro_5(S)&=\frac{F(S)-(\varepsilon/2)\sum_{v\in S\setminus R}d_v}{\sum_{v\in S}q_v},\\
+\ro_6(S)&=\frac{F(S)-\varepsilon\sum_{v\in S\setminus R}\bar d_v}{\sum_{v\in S}q_v}.
+\end{align}
+Importantly, these $d_v$ and $\bar d_v$ are \emph{unweighted incidence degrees} even in test configurations with nonunit $b_e$. This is exactly what the source experiment implements.
+
+In \tpath{bench.py}, experiment configuration $j\in\{0,\ldots,13\}$ uses \tpath{random.Random(67884+j)}. A uniformly random anchor set $R$ of size $\max\{2,\lfloor\alpha n\rfloor\}$ is chosen. If the ``weighted'' switch is on, $q_v$ and each $b_e$ are sampled uniformly from $\{1,\ldots,5\}$; otherwise they equal one. For each of $m$ hyperedges, the rank $k_e$ is chosen uniformly from integers $[k_{\min},k_{\max}]$. With configured probability $\eta$, provided $k_e\le |R|$, $k_e$ distinct vertices are sampled uniformly from $R$; otherwise they are sampled uniformly from all of $V$. A global sample can also fall inside $R$, so $\eta$ is \emph{the mixture probability}, not an exact realized within-anchor percentage.
+
+The script does not deduplicate identical hyperedges across different draws. Therefore its input format should be understood as a list of sampled hyperedge occurrences; reproducibility must preserve every row and must not silently deduplicate. The header is \tpath{n m L mode eps_numerator eps_denominator}, where $L=\sum_e|e|$, followed by $n$ lines \tpath{q_v is_seed} and $m$ lines \tpath{b_e rank v_1 ... v_rank}; vertex IDs are 1-based.
+
+\begingroup\scriptsize
+\begin{longtable}{@{}p{4.6cm}rrccccc c@{}}
+\caption{Fourteen synthetic-hypergraph configurations. Rank denotes $[k_{\min},k_{\max}]$, $\alpha$ the fraction used to choose seed vertices, and $\eta$ the Bernoulli probability of drawing an entire hyperedge inside the seed set. W means nonunit benefits and denominators. RNG seed for row $j$ is $67884+j$.} \label{tab:hyp-matrix}\\
+\toprule
+Name & $n$ & $m$ & Mode & $\varepsilon$ & Rank & $\alpha$ & $\eta$ & W \\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\footnotesize Table \thetable\ continued}\\\toprule
+Name & $n$ & $m$ & Mode & $\varepsilon$ & Rank & $\alpha$ & $\eta$ & W \\
+\midrule\endhead
+uniform5\_n300 & 300 & 900 & 5 & $0/1$ & 2--5 & 25\% & 0\% & no \\
+uniform6\_n300 & 300 & 900 & 6 & $0/1$ & 2--5 & 25\% & 0\% & no \\
+anchored5\_n300 & 300 & 1200 & 5 & $1/1$ & 3--6 & 30\% & 35\% & no \\
+anchored6\_n300 & 300 & 1200 & 6 & $1/1$ & 3--6 & 30\% & 35\% & no \\
+anchored5\_n1000 & 1000 & 4000 & 5 & $\frac{1}{2}$ & 3--7 & 20\% & 30\% & no \\
+anchored6\_n1000 & 1000 & 4000 & 6 & $\frac{1}{2}$ & 3--7 & 20\% & 30\% & no \\
+weighted5\_n1000 & 1000 & 4000 & 5 & $1/1$ & 3--6 & 25\% & 25\% & yes \\
+weighted6\_n1000 & 1000 & 4000 & 6 & $1/1$ & 3--6 & 25\% & 25\% & yes \\
+anchored5\_n3000 & 3000 & 12000 & 5 & $1/1$ & 3--6 & 10\% & 35\% & no \\
+anchored6\_n3000 & 3000 & 12000 & 6 & $1/1$ & 3--6 & 10\% & 35\% & no \\
+weighted5\_n3000 & 3000 & 12000 & 5 & $2/1$ & 3--6 & 12\% & 40\% & yes \\
+weighted6\_n3000 & 3000 & 12000 & 6 & $2/1$ & 3--6 & 12\% & 40\% & yes \\
+anchored5\_n7000 & 7000 & 28000 & 5 & $1/1$ & 3--6 & 12\% & 40\% & no \\
+anchored6\_n7000 & 7000 & 28000 & 6 & $1/1$ & 3--6 & 12\% & 40\% & no \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+These 14 larger inputs are distinct from the 260 small hypergraphs subjected to exhaustive enumeration. The measured comparison uses the same input files for IPC and a fresh-cut C++/Boost reconstruction; it is not a timing of the original Julia program.
+
+\section{The fixed 6,000-vertex planted hypergraph used for seed-size sweeps}
+The 28-condition seed-size experiment is based on \emph{one fixed hypergraph}, not 28 independently sampled hypergraphs. The script \tpath{seed_sweep.py} constructs a community $P=\{0,\ldots,799\}\subset V$, with $n=6000$, $m=30000$ distinct hyperedges, and RNG seed 20261018. Each candidate hyperedge rank is sampled from the multiset $(2,2,2,3,3,4,4,5,6)$ by uniform choice from its nine elements; thus rank probabilities are not uniform over $\{2,3,4,5,6\}$. With probability $0.60$ all vertices of the candidate hyperedge are sampled from $P$, and otherwise they are sampled from $V$. Duplicates are rejected, and the loop continues until 30,000 \emph{distinct} hyperedges have been accepted. The realized input contains 103,593 incidences.
+
+A second PRNG, \tpath{random.Random(83303)}, produces a single permutation of the 800 community vertices. Each seed set consists of the first $s$ vertices in that order, for
+\[
+s\in\{12,24,48,96,192,384,768\}.
+\]
+The seed sets are nested. Both the hyperedge benefits and vertex denominators are one, and the 28 input files vary only in mode $5$ or $6$, $\varepsilon\in\{1,3/2\}$, and the selected prefix size $s$. The input encoding retains the same edge list in every configuration. The repository provides both the 28 exact input files and \tpath{hypergraph_edges.tsv} and \tpath{seed_order.txt} for audit purposes.
+
+\section{Walmart Trips and Trivago Clicks: sourced, not synthetic}
+The study also uses two genuine hypergraph datasets, not graphs generated by the preceding procedures. The upstream datasets are the \emph{walmart-trips} and \emph{trivago-clicks} releases from Austin Benson's Cornell data repository \cite{cornellwalmart,cornelltrivago}. Walmart hyperedges denote co-purchased product sets; Trivago hyperedges denote collections of accommodations clicked during the same session. The original datasets are not embedded into this proposed GitHub release without checking data redistribution terms. Links and original checksums are instead provided.
+
+The inspected \tpath{preprocess_real.py} first parses comma-delimited hyperedge IDs, replaces repeated vertices within each hyperedge by a set of distinct IDs, removes duplicate hyperedges, discards hyperedges of size less than two, and retains the largest connected component of the vertex--hyperedge incidence structure. Original vertex IDs are then relabeled consecutively, and hyperedges are sorted by size. Both the original-to-processed vertex map and final graph hash are recorded in the source manifest. Reproducing the study requires the \emph{processed}, not raw, vertex IDs for seed sets.
+
+\begin{table}[htbp]\centering\small
+\caption{Real-data provenance after preprocessing. These numbers are read from the archived preprocessing manifests.}\label{tab:real}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Dataset & Raw $|V|$ & Raw $|\EE|$ & Processed $|V|$ & Processed $|\EE|$ & Incidences \\\midrule
+Walmart Trips & 88,860 & 69,906 & 87,380 & 65,351 & 450,940 \\
+Trivago Clicks & 172,738 & 233,202 & 172,738 & 220,971 & 701,952 \\
+\bottomrule\end{tabular}
+\end{table}
+
+For each processed dataset, the script \tpath{gen_seeds} uses PRNG seed 20261019 to initialize ten random vertices and then grows a connected random-walk-like seed collection until it contains 200 distinct processed vertex IDs. The exact \tpath{R_seed200.txt} files are retained. These seed sets are \emph{newly generated and not the unpublished random seed sets used for the anchored plots in} \cite{hgv2024}; therefore one must not claim exact reproduction of that paper's anchored figure values. The primary paper's controlled Hy--HGV Trivago experiments use the same fixed 200-vertex seed set.
+
+\section{What has been verified, and what has not}
+The companion staging repository includes 15 anchored graph, 13 QKP, 14 benchmark hypergraph, and 28 seed-sweep inputs, plus four small demonstration/validation hypergraphs: \emph{74 stored input files in total}. Every stored input has an SHA-256 in \tpath{manifests/input_sha256.csv}, and all 74 hashes were checked against current files. A separate generator audit reproduced exactly 15 anchored, 5 newly generated QKP, 14 hypergraph, and 28 seed-sweep instances: \emph{62 byte-for-byte regenerated inputs with zero mismatches}. The eight earlier QKP inputs remain independently auditable by their input-file bytes, but their original generation instructions were not found. Four small hypergraph examples are treated as fixtures rather than generated benchmark cases.
+
+The source experiment reports 230 small anchored graph enumerations, 180 small QKP enumerations, 260 small hypergraph enumerations, and 150 small seed-sweep local/global correctness comparisons. These were not all re-executed as part of this \emph{data generation audit}; they remain documented in the source packages. Likewise, a byte-identical generator output does not guarantee identical measured runtimes on different systems or establish an unconditional mathematical optimality certificate for every large hypergraph. The reader should not confuse this corpus with the separate HNSN fraud-detection study and its Dinic certificates.
+
+\section{Proposed public GitHub repository and repeatability protocol}
+We propose a \emph{new} repository under the verified GitHub organization \url{https://github.com/hochbaumGroup} with the candidate name \tpath{ratio-problems-graph-hypergraph-benchmarks}. This is a proposed name: no repository is claimed to have been created or uploaded. Keeping it separate from \url{https://github.com/hochbaumGroup/Incremental-parametric-hpf-for-densest-subgraph} avoids conflating baseline comparisons, software releases, and the canonical general-purpose IPC implementation.\par
+
+The prepared local staging package contains the following directory structure:
+\begin{quote}\small\ttfamily
+README.md\\
+experiments/anchored/\\
+experiments/qkp/\\
+experiments/hypergraphs/\\
+experiments/seed\_sweep/\\
+experiments/real/\\
+manifests/input\_sha256.csv\\
+manifests/generation\_audit.csv\\
+manifests/source\_archive\_sha256.csv\\
+tools/check\_inputs.py\\
+tools/verify\_generators.py\\
+docs/Graph\_Generation\_and\_Reproducibility.tex\\
+docs/Graph\_Generation\_and\_Reproducibility.pdf\\
+LICENSES/README.md\\
+docs/PUBLISHING\_CHECKLIST.md
+\end{quote}
+
+To verify archived files and deterministic generation, a user can execute the following two commands from the repository root on Python 3:
+\begin{quote}\small\ttfamily
+python3 tools/check\_inputs.py\\
+python3 tools/verify\_generators.py
+\end{quote}
+They verify the inputs without compiling any solver. To repeat benchmarks on Ubuntu or WSL2, install \tpath{build-essential}, \tpath{python3}, and \tpath{libboost-graph-dev}; then execute the original \tpath{build.sh}, validation script, and benchmark script inside each experiment directory. The READMEs state the exact commands; an ordinary run can overwrite freshly produced \tpath{results/}, but \tpath{reference_results/} preserves the original timing tables and logs. In particular, the QKP experiment uses \tpath{python3 run_comparison.py}, the anchored graph experiment uses \tpath{python3 run_benchmark.py}, the synthetic hypergraph experiment uses \tpath{python3 bench.py 3}, and the fixed-hypergraph sweep uses \tpath{python3 seed_sweep.py 3}. The latter includes 252 timed subprocess calls and is not a quick smoke test.
+
+Timing values are \emph{end-to-end process wall times} from the original measurements. Source programs, compilers, network formulations, and their memory representations differ between IPC and the reconstructed C++/Boost comparator, so speedup factors are comparisons of complete implementations, not isolated acceleration by continuation. No results in these packages measure the original Julia executable in \cite{hgv2024}. Readers should expect agreement of objective values to each solver's declared precision, while absolute run times are hardware dependent.
+
+For public release, the group should review contributor attribution and permissions for source files and Cornell data, retain the UC Regents permission notices on original and modified Berkeley IPC code, add an approved \tpath{CITATION.cff} containing the actual authors, and create an immutable tagged release. GitHub documents Zenodo-based archiving of releases and minting of a version-specific DOI \cite{githubzenodo}. Cite the released tag/DOI in the main paper rather than citing a moving main branch. Published papers may be linked as bibliographic references or embedded only if the relevant copyright permissions permit redistribution.
+
+\section{Final recommendations for the main paper}
+We recommend adding a short ``Benchmark Generation and Reproducibility'' paragraph to the main paper and referring readers to this companion note and the versioned repository. Specifically: (a) explicitly distinguish \emph{Random (q)} from \emph{Random} through denominator weights, not topology; (b) give the anchored plant size formula and insertion probability; (c) state that QKP \emph{Planted (12,000)} uses its own $k_{\rm QKP}=120$ and insertion probability $0.25$; (d) distinguish synthetic hypergraphs, the fixed planted seed-sweep hypergraph, and real Cornell datasets; and (e) state the fixed input hashes, pseudorandom seeds, code provenance, and reconstructed-baseline limitation. Do not claim that eight earlier QKP files were generated by code not found in the archive.
+
+
+\begin{thebibliography}{99}
+\bibitem{hgv2024} Y. Huang, D. F. Gleich, and N. Veldt.
+  Densest Subhypergraph: Negative Supermodular Functions and Strongly Localized Methods.
+  In \emph{Proceedings of the ACM Web Conference}, 2024.
+  \url{https://arxiv.org/abs/2310.13792}.
+\bibitem{hochbaum2024} D. S. Hochbaum.
+  Flow Is Best, Fast and Scalable: The Incremental Parametric Cut for Maximum Density and Other Ratio Subgraph Problems.
+  In \emph{Proceedings of KDIR 2024}, 2024.
+  \url{https://www.scitepress.org/PublishedPapers/2024/129173/}.
+\bibitem{hochbaum2025} D. S. Hochbaum, A. Irribarra-Cort\'es, O. Goldschmidt, and R. As\'in-Ach\'a.
+  Fast and Optimal Incremental Parametric Procedure for the Densest Subgraph Problem: An Experimental Study.
+  arXiv:2509.14993, 2025. \url{https://arxiv.org/abs/2509.14993}.
+\bibitem{cornellwalmart} A. R. Benson. \emph{walmart-trips dataset}.
+  Cornell Hypergraph Data Repository. \url{https://www.cs.cornell.edu/~arb/data/walmart-trips/}.
+\bibitem{cornelltrivago} A. R. Benson. \emph{trivago-clicks dataset}.
+  Cornell Hypergraph Data Repository. \url{https://www.cs.cornell.edu/~arb/data/trivago-clicks/}.
+\bibitem{githubzenodo} GitHub Docs. \emph{Referencing and citing content}.
+  \url{https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content}.
+\end{thebibliography}
+\end{document}

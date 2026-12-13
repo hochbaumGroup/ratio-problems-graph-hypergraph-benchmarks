@@ -1,0 +1,5 @@
+instance,mode,epsilon,n,m,seed_size,rank_scale,algorithm,trial,time_s,reported_objective,independent_objective,unpenalized_density,selected_vertices,selected_hyperedges,penalty
+real/trivago-clicks/instances/mode5_eps1_1_seed200.txt,5,1.0,172738,220971,200,2,JULIA_GADGET_CPP,0,1.4591259440001068,1.5,1.5,1.5,4,6,0
+real/trivago-clicks/instances/mode5_eps1_1_seed200.txt,5,1.0,172738,220971,200,2,IPC,0,0.6494893399999455,1.5,1.5,1.5,4,6,0
+real/trivago-clicks/instances/mode5_eps1_1_seed200.txt,5,1.0,172738,220971,200,2,JULIA_GADGET_CPP,1,1.372763280000072,1.5,1.5,1.5,4,6,0
+real/trivago-clicks/instances/mode5_eps1_1_seed200.txt,5,1.0,172738,220971,200,2,IPC,1,0.6153151870000784,1.5,1.5,1.5,4,6,0

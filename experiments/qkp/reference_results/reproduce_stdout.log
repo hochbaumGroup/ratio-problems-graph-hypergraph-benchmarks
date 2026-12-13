@@ -1,0 +1,13 @@
+extended_weighted_q_100       n=   100 m=    450 IPC=   0.919ms INC=    2.789ms slowdown=  3.04x calls=5
+extended_weighted_q_500       n=   500 m=   2500 IPC=   1.306ms INC=    9.153ms slowdown=  7.01x calls=6
+obs2_signed_100               n=   100 m=    450 IPC=   0.777ms INC=    2.023ms slowdown=  2.60x calls=2
+obs2_signed_500               n=   500 m=   2500 IPC=   1.111ms INC=    6.883ms slowdown=  6.19x calls=3
+p7_100                        n=   100 m=    450 IPC=   0.785ms INC=    2.310ms slowdown=  2.94x calls=3
+p7_2000                       n=  2000 m=  12000 IPC=   2.799ms INC=   31.304ms slowdown= 11.19x calls=3
+p7_500                        n=   500 m=   2500 IPC=   1.245ms INC=    7.017ms slowdown=  5.64x calls=3
+p7_small                      n=     8 m=     13 IPC=   0.686ms INC=    1.538ms slowdown=  2.24x calls=2
+problem7_global_5000          n=  5000 m=  32000 IPC=   6.130ms INC=  100.626ms slowdown= 16.42x calls=3
+problem7_signed_8000          n=  8000 m=  45000 IPC=   9.231ms INC=  194.134ms slowdown= 21.03x calls=3
+problem7_weighted_q_8000      n=  8000 m=  45000 IPC=  11.701ms INC=  323.123ms slowdown= 27.62x calls=9
+problem7_planted_12000        n= 12000 m=  75000 IPC=  16.427ms INC=  384.682ms slowdown= 23.42x calls=5
+problem7_signed_20000         n= 20000 m= 115000 IPC=  23.140ms INC=  995.389ms slowdown= 43.02x calls=3

@@ -1,0 +1,133 @@
+% This subsection requires amsmath, amssymb, graphicx, tikz.
+% Also load: \usetikzlibrary{arrows.meta,positioning,calc}.
+% Put anchored_hypergraph_figure.tex in the same directory.
+\subsection{Anchored densest subhypergraph: a weighted generalization}
+\label{subsec:anchored-hypergraph-ipc}
+
+Let $H=(V,E)$ be a hypergraph with $n=|V|$ vertices and $m=|E|$
+hyperedges.  Let $R\subseteq V$ be a nonempty seed set and
+$\bar R=V\setminus R$.  We associate a nonnegative benefit $b_e$ with
+each hyperedge $e\in E$ and a strictly positive denominator weight
+$q_v$ with each vertex $v\in V$.  Let $d_v$ denote the ordinary
+hypergraph degree of $v$, i.e., the number of hyperedges containing
+$v$.  For $S\subseteq V$, define
+\[
+  B(S)=\sum_{e\in E:\,e\subseteq S} b_e,\qquad
+  Q(S)=\sum_{v\in S}q_v,\qquad
+  D_{\bar R}(S)=\sum_{v\in S\cap\bar R}d_v.
+\]
+For a locality parameter $\varepsilon\geq0$, consider
+\begin{equation}
+  \label{eq:anchored-hypergraph-ratio}
+  \rho^*=\max_{\varnothing\neq S\subseteq V}
+       \frac{B(S)-\frac{\varepsilon}{2}D_{\bar R}(S)}{Q(S)}.
+\end{equation}
+When $b_e=1$ and $q_v=1$ for all hyperedges and vertices,
+\eqref{eq:anchored-hypergraph-ratio} reduces to the anchored densest
+subhypergraph objective (ADSH, Problem~5) of Huang, Gleich, and
+Veldt~\cite{HuangGleichVeldt2024}.  The benefits and denominator weights
+give a weighted generalization of that objective.
+
+For a parameter $\lambda$, introduce binary variables $x_v$ and
+$y_e$, indicating selection of vertex $v$ and hyperedge $e$,
+respectively.  The associated $\lambda$-problem is
+\begin{equation}
+\label{eq:anchored-hypergraph-lambda}
+\begin{aligned}
+\max\quad & \sum_{e\in E}b_e y_e
+ -\frac{\varepsilon}{2}\sum_{v\in\bar R}d_v x_v
+ -\lambda\sum_{v\in V}q_v x_v\\
+\text{s.t.}\quad & y_e\leq x_v
+   &&(e\in E,\ v\in e),\\
+&x_v\in\{0,1\} &&(v\in V),\\
+&y_e\in\{0,1\} &&(e\in E).
+\end{aligned}
+\end{equation}
+Since $b_e\geq0$, an optimal solution selects every hyperedge
+fully contained in the chosen vertex set (ties for $b_e=0$ being
+immaterial).  Thus the optimum value is
+\begin{equation}
+ \label{eq:anchored-hypergraph-excess}
+ F(\lambda)=\max_{S\subseteq V}\bigl\{
+ B(S)-\tfrac{\varepsilon}{2}D_{\bar R}(S)-\lambda Q(S)
+ \bigr\}.
+\end{equation}
+Here the empty set is allowed in the parametric subproblem,
+so $F(\lambda)\geq0$.  In particular, $F(\lambda)>0$ if and only if
+$\lambda<\rho^*$.
+
+\paragraph{Auxiliary minimum-cut graph.}
+Construct a directed bipartite $s,t$-network $G_\lambda$ with
+one node for each hyperedge $e\in E$ and one node for each vertex
+$v\in V$, in addition to $s$ and $t$.  Its arcs and capacities are
+\begin{equation}
+\label{eq:anchored-hypergraph-capacities}
+\begin{array}{rll}
+(s,e):& b_e, & e\in E,\\
+(e,v):& +\infty, & e\in E,\ v\in e,\\
+(v,t):& \lambda q_v, & v\in R,\\
+(v,t):& \lambda q_v+\frac{\varepsilon}{2}d_v,&v\in\bar R.
+\end{array}
+\end{equation}
+For $\lambda\geq0$ all capacities are nonnegative.  This is sufficient
+for the incremental maximization procedure: the nonempty seed set
+$R$ provides the feasible initial lower bound
+$\lambda_0=B(R)/Q(R)\geq0$, and all subsequent parameter values
+are nondecreasing.  Figure~\ref{fig:anchored-hypergraph-network}
+illustrates the network.
+
+\begin{figure}[tb]
+  \centering
+  \resizebox{\linewidth}{!}{\input{anchored_hypergraph_figure.tex}}
+  \caption{Bipartite minimum-cut network for weighted ADSH.
+  Each hyperedge node $e$ has a source arc of capacity $b_e$ and
+  an infinite-capacity arc to every incident vertex $v\in e$
+  (representative incidences are drawn).  Vertex sink arcs have
+  capacities $\lambda q_v$ for $v\in R$ and
+  $\lambda q_v+\varepsilon d_v/2$ for $v\in\bar R$.}
+  \label{fig:anchored-hypergraph-network}
+\end{figure}
+
+\paragraph{Correctness and network size.}
+Let $B_{\mathrm{all}}=\sum_{e\in E}b_e$.  An $s,t$-cut with vertex source
+set $S$ can have a hyperedge node $e$ on the source side only if
+$e\subseteq S$, because all incidence arcs have infinite capacity.
+For a fixed $S$, an optimal cut consequently places precisely the
+eligible positive-benefit hyperedge nodes on the source side.  Its
+capacity equals
+\[
+ B_{\mathrm{all}}-B(S)+\frac{\varepsilon}{2}D_{\bar R}(S)
+ +\lambda Q(S).
+\]
+Minimizing over $S$ gives
+\[
+ \operatorname{mincut}(G_\lambda)
+    =B_{\mathrm{all}}-F(\lambda).
+\]
+Therefore, any minimum cut yields an optimal solution of the
+$\lambda$-problem, and
+$\operatorname{mincut}(G_\lambda)<B_{\mathrm{all}}$
+if and only if $\lambda<\rho^*$.  The network contains $n+m+2$
+nodes and at most
+\[
+ m+n+\sum_{e\in E}|e|
+\]
+arcs, counting one incidence arc for each pair $(e,v)$ with $v\in e$.
+The conceptual capacity $+\infty$ can be replaced in an
+implementation by any finite constant $M>B_{\mathrm{all}}$, since the
+cut with only $s$ on its source side has capacity $B_{\mathrm{all}}$.
+Only the terminal capacities depend on $\lambda$, and they are
+nondecreasing with $\lambda$; all other capacities are constant.
+Hence this is a monotone parametric cut network to which the
+Incremental Parametric Cut (IPC) procedure applies.
+
+\paragraph{Fractional-volume variant (Problem~6).}
+Huang, Gleich, and Veldt also define ADSH-F using the fractional
+degree $\bar d_v=\sum_{e\ni v}1/|e|$ and penalty
+$\varepsilon\sum_{v\in S\cap\bar R}\bar d_v$, without the factor
+$1/2$.  The same construction solves this variant by replacing
+the sink capacity of $v\in\bar R$ with
+$\lambda q_v+\varepsilon\bar d_v$.
+For ordinary graphs, where $|e|=2$, we have
+$\bar d_v=d_v/2$, so the two formulations agree with the
+\emph{same} locality parameter $\varepsilon$.

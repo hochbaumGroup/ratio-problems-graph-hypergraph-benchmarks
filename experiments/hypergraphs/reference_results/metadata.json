@@ -1,0 +1,8 @@
+{
+  "date_utc": "2026-10-19T06:21:53Z",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "compiler": "g++ -O3 -DNDEBUG; gcc -O3",
+  "runs": 3,
+  "timing": "subprocess wall clock for both, includes input loading, solver build and stdout"
+}

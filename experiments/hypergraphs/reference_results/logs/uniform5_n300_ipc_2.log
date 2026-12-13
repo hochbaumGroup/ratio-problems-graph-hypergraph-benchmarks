@@ -1,0 +1,23 @@
+c Incremental parametric HPF for anchored densest subhypergraph
+c ADSH mode=5 vertices=300 hyperedges=900 incidences=3138 seed=75
+c epsilon=0/1, common_scale=2, digits=8
+c initial lambda=0.280000000000
+c Iteration 0
+c Computing mincut for lambda = 0.28
+F(lambda) = 816
+c Iteration 1
+c Updating capacities for lambda = 3
+F(lambda) = 1
+c Iteration 2
+c Updating capacities for lambda = 3.003344485
+F(lambda) = 0.006687955
+c Iteration 3
+c Updating capacities for lambda = 3.003367005
+F(lambda) = 0
+c ADSH result (precision-limited unless exact-grid separation verified)
+c lambda* = 3.00336700337 = 1784/(297*2)
+c selected_hyperedges=892 selected_vertices=297 iterations=4
+c init_cpu_s=0.000492 ipc_cpu_s=0.000182 total_cpu_s=0.000674
+s ADSH_RATIO 3.00336700337
+
+--- STDERR ---

@@ -1,0 +1,57 @@
+% Self-contained section fragment, requires amsmath, amssymb
+\subsection{Anchored density for Problems 5 and 6: graph specialization}
+Let $G=(V,E)$ be an undirected graph with nonnegative edge weights
+$u_{ij}$, let $R\subseteq V$ be a seed set, and let $d_i$ denote
+the (weighted) degree of vertex $i$. For $q_i>0$, the weighted-denominator
+extension of the anchored density objective is
+\begin{equation}\label{eq:ads-ratio}
+\max_{\emptyset\ne S\subseteq V}
+\frac{C(S,S)-\frac{\varepsilon}{2}d(S\cap\bar R)}{q(S)},
+\qquad q(S)=\sum_{i\in S}q_i,\quad \bar R=V\setminus R.
+\end{equation}
+For ordinary graphs, the ordinary-volume formulation of Problem~5
+and the fractional-volume formulation of Problem~6 in
+Huang--Gleich--Veldt (2024) coincide at the same $\varepsilon$:
+$\overline{\mathrm{Vol}}(S\cap\bar R)=\mathrm{Vol}(S\cap\bar R)/2$.
+The original problems have $q_i=1$; positive $q_i$ give a generalization.
+
+Orient each edge $\{i,j\}\in E$ arbitrarily as a single arc $(i,j)$,
+and denote the resulting directed arc set by $A$. Define
+\begin{equation}\label{eq:ads-degree}
+d_i^+=\sum_{j:(i,j)\in A}u_{ij}, \qquad
+C(S,S)=d^+(S)-C_A(S,\bar S).
+\end{equation}
+For the $\lambda$-question, equation~\eqref{eq:ads-ratio} reduces to
+\begin{align}
+ F_\lambda
+ &=\max_{S\subseteq V}\Bigl\{C(S,S)
+ -\frac{\varepsilon}{2}d(S\cap\bar R)-\lambda q(S)\Bigr\}\\
+ &=\max\biggl\{
+ \sum_{i\in V}\Bigl(d_i^+
+ -\tfrac{\varepsilon}{2}d_i\,\mathbf 1_{\{i\notin R\}}
+ -\lambda q_i\Bigr)x_i
+ -\sum_{(i,j)\in A}u_{ij}z_{ij}\biggr\},
+\end{align}
+subject to $x_i-x_j\le z_{ij}$ for $(i,j)\in A$ and
+$x_i,z_{ij}\in\{0,1\}$. Write
+\[
+ w_i(\lambda)=d_i^+
+ -\tfrac{\varepsilon}{2}d_i\,\mathbf 1_{\{i\notin R\}}
+ -\lambda q_i.
+\]
+The associated cut network has one node per original vertex plus $s,t$,
+constant-capacity arcs $(i,j)$ of capacity $u_{ij}$, and terminal arcs
+\begin{equation}
+ c(s,i)=\max\{w_i(\lambda),0\},\qquad
+ c(i,t)=\max\{-w_i(\lambda),0\}.
+\end{equation}
+Thus the graph has $n+2$ vertices and at most $m+2n$ arcs and is
+monotone parametric. An IPC implementation may use its parametric
+continuation operation to solve the ratio problem on this network.
+
+For rational $\varepsilon=a/b\ge0$ and integer $u_{ij},q_i$, the
+original IPC-DSP input format can encode equation~\eqref{eq:ads-ratio}
+without fractions by multiplying all edge weights and denominator
+weights by $2b$ and supplying the node reward
+$-a\,d_i\mathbf 1_{\{i\notin R\}}$. This common scaling does not alter
+the objective value or its maximizing set.
