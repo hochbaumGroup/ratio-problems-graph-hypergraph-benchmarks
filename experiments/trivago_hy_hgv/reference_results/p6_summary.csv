@@ -1,0 +1,5 @@
+problem,epsilon,solver,network,median_wall_s,median_flow_cpu_s,n_trials
+6,1/2,IPC,Hybrid,0.5145264709999537,0.34815,3
+6,1/2,IPC,Gadget,0.6428999390000172,0.456476,3
+6,1/2,INC,Hybrid,6.8159526489998825,2.48608145,3
+6,1/2,INC,Gadget,8.623756600999968,2.336508767,3

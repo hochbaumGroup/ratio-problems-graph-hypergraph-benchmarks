@@ -1,0 +1,12 @@
+/IPC-Hybrid
+/IPC-Gadget-Approx
+/IPC-Hybrid-P6-Approx
+/INC-Compare
+/work/
+/instances/
+/logs/
+/__pycache__/
+/raw_trials.csv
+/summary.csv
+/p6_raw_trials.csv
+/p6_summary.csv

@@ -121,4 +121,9 @@ real-data-derived material are excluded pending provenance review. See
 `NOTICE.md` and `LICENSES/COMPONENT\_LICENSES.md` for details.
 
 
+### Additional reproducibility material
 
+- `experiments/trivago_hy_hgv/`: exact archived Hy/HGV four-way experiment corresponding to Tables 5–6, including IPC and IMC sources, timing records and input checksums. Obtain the Cornell data externally; instructions are in that folder.
+- `docs/IPC_SOURCE_PROVENANCE.md`: IPC Version 1.0 and adaptation provenance, with source checksums.
+- `docs/QKP_FIXED_INPUTS_PROVENANCE.md`: provenance of the eight fixed synthetic QKP benchmarks.
+- All inherited license terms remain in effect. The existing CC BY 4.0 whitelist is unchanged. The newly added IPC C sources are covered by their accompanying UC Regents license; other new source contributions are subject to the existing component-specific rights policy.
