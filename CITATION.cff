@@ -5,3 +5,4 @@ authors:
   - family-names: "Hochbaum"
     given-names: "Dorit S."
 repository-code: "https://github.com/hochbaumGroup/ratio-problems-graph-hypergraph-benchmarks"
+version: "2.0.0"
