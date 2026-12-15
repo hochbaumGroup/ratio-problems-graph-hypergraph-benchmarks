@@ -2,7 +2,7 @@
 
 Copyright © 2026 Dorit S. Hochbaum.
 
-The **68 files explicitly listed** in
+The **76 files explicitly listed** in
 [`../manifests/cc_by_4_0_synthetic_data.csv`](../manifests/cc_by_4_0_synthetic_data.csv)
 are offered by their copyright holder under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
@@ -18,10 +18,11 @@ canonical legal-code URL, not a paraphrase in this file.
 - 15 synthetic anchored graph benchmark inputs in `experiments/anchored/instances/`;
 - 18 synthetic hypergraph files in `experiments/hypergraphs/instances/` (including four small fixtures);
 - 28 generated seed-sweep inputs in `experiments/seed_sweep/instances/`;
-- **only five** QKP synthetic inputs in `experiments/qkp/instances/`:
+- five deterministically generated QKP synthetic inputs in `experiments/qkp/instances/`:
   `problem7_global_5000.txt`, `problem7_planted_12000.txt`,
   `problem7_signed_20000.txt`, `problem7_signed_8000.txt`,
   `problem7_weighted_q_8000.txt`;
+- eight fixed synthetic QKP inputs identified in `manifests/qkp_fixed_inputs_provenance.csv` (original generation scripts and seeds not preserved);
 - two seed-sweep supporting generated files:
   `experiments/seed_sweep/hypergraph_edges.tsv` and
   `experiments/seed_sweep/seed_order.txt`.
@@ -35,9 +36,6 @@ assessed for provenance and reflected in a new manifest/release.
 
 This license grant does **not** extend to:
 
-- the **eight older** QKP source-package inputs in
-  `experiments/qkp/instances/` (their provenance/redistribution rights
-  remain to be confirmed);
 - UC Regents' original IPC source, related UC source-package examples,
   or code derived from those sources;
 - independently authored Julia files, other third-party code, or the seven
@@ -66,6 +64,8 @@ DOI when one becomes available. The repository's software, data and paper
 may require **different citations or licenses**.
 
 ## Rights confirmation
+
+On December 14, 2026, Dorit S. Hochbaum explicitly authorized extending the existing CC BY 4.0 grant to the eight fixed QKP inputs, to the extent of her applicable rights. The 76-file manifest supersedes the earlier 68-file manifest.
 
 The licensor's CC BY grant covers the identified original 2026 datasets **only
 to the extent that the identified files are original and within her rights to

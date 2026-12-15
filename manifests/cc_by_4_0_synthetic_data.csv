@@ -32,6 +32,14 @@ experiments/hypergraphs/instances/weighted5_n1000.txt,synthetic_generated_input,
 experiments/hypergraphs/instances/weighted5_n3000.txt,synthetic_generated_input,2045aac09c9da6b47836d4e2f0e318c542b36870f73369b2bd9558509f0e29de,CC-BY-4.0,Dorit S. Hochbaum,2026
 experiments/hypergraphs/instances/weighted6_n1000.txt,synthetic_generated_input,4d3c6d5ba0aae78897288db4e251d8f149aedd27ea6e73e2a1645205d641ce97,CC-BY-4.0,Dorit S. Hochbaum,2026
 experiments/hypergraphs/instances/weighted6_n3000.txt,synthetic_generated_input,73cd1a4c90ce4d86c9660ab47069045fcff93064ea1bb3f536c2b032527d408d,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/extended_weighted_q_100.txt,synthetic_fixed_input,76e87423167cec8522bb7ab2655d912fd3a84f68e9371803d3d6c5e7030c5323,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/extended_weighted_q_500.txt,synthetic_fixed_input,336b1fd1f35d5edac46b3707e2243c559dafb13fa2fffca9f49b7426807f48e0,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/obs2_signed_100.txt,synthetic_fixed_input,6eadc8ae1fcd33cb9cddb0488568e32c56c62604c975b63f47055fb5eb62ea45,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/obs2_signed_500.txt,synthetic_fixed_input,a2409d09be4288e339ffe3ea4e22c28b888d5da48ed0efe4a8c499613601a678,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/p7_100.txt,synthetic_fixed_input,d1cd8defe67d10d420873445b05a13f9b3bdd0c6fdcfad121472e2c46e3a77a4,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/p7_2000.txt,synthetic_fixed_input,cd1d2c4f1d216ff8772b51ef9cd2aa1b9e672960ab0273e9e31b893026814cd9,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/p7_500.txt,synthetic_fixed_input,ad7bf270e7ebef2d6a481545a11c34af871e503f82532c20fe960091c0aedc75,CC-BY-4.0,Dorit S. Hochbaum,2026
+experiments/qkp/instances/p7_small.txt,synthetic_fixed_input,9db696ce5579d2eeeb2d24e663997f1a92ddeab37f61805eb89a4a1330f0bb28,CC-BY-4.0,Dorit S. Hochbaum,2026
 experiments/qkp/instances/problem7_global_5000.txt,QKP_generated_input,eed118f19a604c8a44a3429f2de9e08b5738c6cd1dfeba3394d62ba1b3734cdf,CC-BY-4.0,Dorit S. Hochbaum,2026
 experiments/qkp/instances/problem7_planted_12000.txt,QKP_generated_input,45b1684e5b2deb4c522d424b2dc43bcc2138016001919881f525cb998ac11f76,CC-BY-4.0,Dorit S. Hochbaum,2026
 experiments/qkp/instances/problem7_signed_20000.txt,QKP_generated_input,bac92726a5fea7dd82d942a40b6936296cd9997413e04367af0b26e372b04732,CC-BY-4.0,Dorit S. Hochbaum,2026

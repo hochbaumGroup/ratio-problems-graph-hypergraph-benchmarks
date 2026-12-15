@@ -12,8 +12,8 @@ contributions remains subject to confirming copyright ownership.
 | The seven `INC-*.cpp` comparison sources that explicitly say `CC0 1.0` | **Existing CC0 1.0 notices**; retain their declared terms; do not silently relabel as MIT. See `manifests/license_audit_310_files.csv` for paths. |
 | Three independent `INC-*.cpp` real-data comparison implementations without explicit CC0 notices | **MIT 2026 candidate** only after verifying authorship/derivation; not automatically covered merely because they are in the repository. |
 | New Python drivers, build scripts, generators, validation scripts, and reports | **MIT 2026 candidates** to the extent originally authored and copyrighted by Dorit S. Hochbaum. Preserve attribution to independent contributors if any. |
-| **68 identified original synthetic files** in `manifests/cc_by_4_0_synthetic_data.csv` (15 anchored, 18 hypergraphs including fixtures, 28 seed-sweep inputs, five QKP generated inputs, and two seed-sweep supporting files) | **CC BY 4.0**, copyright © 2026 Dorit S. Hochbaum. See `LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md`. Only the exact whitelist is covered. |
-| Eight older pre-existing QKP inputs in `experiments/qkp/instances/` | Bytes verified by checksums, but the original generation scripts/ownership were not in the inspected package. **Confirm provenance and redistribution authorization before public release.** |
+| **76 identified original synthetic files** in `manifests/cc_by_4_0_synthetic_data.csv` (15 anchored, 18 hypergraphs including fixtures, 28 seed-sweep inputs, 13 QKP inputs (five generated and eight fixed), and two seed-sweep supporting files) | **CC BY 4.0**, copyright © 2026 Dorit S. Hochbaum. See `LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md`. Only the exact whitelist is covered. |
+| Eight older pre-existing QKP inputs in `experiments/qkp/instances/` | Fixed synthetic inputs from the October 2026 study; **CC BY 4.0** authorization received December 14, 2026, to the extent of the licensor’s rights. Original generator and seeds unavailable. |
 | `experiments/real/real/` seed lists and metadata | Derived in relation to Cornell Walmart Trips / Trivago Clicks datasets. Keep original raw input archives external. Review upstream providers' terms before licensing or redistributing derived records. |
 | Archived logs, metrics, charts and supporting manuscript | Confirm provenance and rights separately, especially references or publisher-protected material. Software MIT alone does not settle data/publication permissions. |
 
@@ -27,12 +27,10 @@ should link here.
 1. Identify authorship and permitted licensing for the original 2026 source files.
 2. Keep the UC Regents and third-party MIT notices in place, and leave CC0-marked
    comparison sources under their declared terms unless specifically reviewed.
-3. CC BY 4.0 has been selected for the 68 original synthetic files on the explicit whitelist; evaluate results and other inputs separately.
-4. Confirm the eight archived QKP files can be redistributed; otherwise, publish
-   checksums and provenance while retaining their bytes privately.
+3. CC BY 4.0 has been selected for the 76 original synthetic files on the explicit whitelist; evaluate results and other inputs separately.
+4. The eight fixed QKP inputs are now included in the authorized CC BY 4.0 whitelist.
 5. Check Cornell source-dataset conditions; the raw ZIPs are not bundled.
-6. Confirm the files in the **current GitHub commit** match this review of the
-   original 310-file starter; this review cannot inspect later private changes.
+6. The downloaded 342-file snapshot was inspected; verify the final commit after installing this update. The 310-file audit remains a historical snapshot.
 
 This is a technical/provenance audit, not legal clearance or a determination of
 institutional ownership.

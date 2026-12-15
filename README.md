@@ -17,11 +17,11 @@ comparators, and audit information for two real Cornell hypergraph datasets.
 
 |Experiment|Input files|Generator|Source|Benchmark baseline|
 |-|-:|-|-|-|
-|`anchored/`|15|`run\\\_benchmark.py`|graph ADS/ADS-bar|independent C++ Boost repeated cut|
-|`qkp/`|13|`run\\\_comparison.py` regenerates 5; 8 preexisting inputs supplied unchanged|ratio QKP|independent C++ Boost repeated cut|
+|`anchored/`|15|`run_benchmark.py`|graph ADS/ADS-bar|independent C++ Boost repeated cut|
+|`qkp/`|13|`run_comparison.py` regenerates 5; 8 fixed synthetic inputs supplied unchanged|ratio QKP|independent C++ Boost repeated cut|
 |`hypergraphs/`|14 benchmark + 4 tiny fixtures|`bench.py`|synthetic anchored hypergraphs|independent C++ Boost repeated cut|
-|`seed\\\_sweep/`|28|`seed\\\_sweep.py`; all derived from one fixed 6,000-vertex hypergraph|global versus local|independently reconstructed local/global|
-|`real/`|original data external|`preprocess\\\_real.py`; fixed seed IDs and manifests|Cornell Walmart/Trivago|C++ reconstructed baseline|
+|`seed_sweep/`|28|`seed_sweep.py`; all derived from one fixed 6,000-vertex hypergraph|global versus local|independently reconstructed local/global|
+|`real/`|original data external|`preprocess_real.py`; fixed seed IDs and manifests|Cornell Walmart/Trivago|C++ reconstructed baseline|
 
 The repeated-cut and locally expanding comparator code is a **reconstruction**, not the
 published authors' original Julia executable. These are complete-implementation
@@ -30,8 +30,8 @@ comparisons and do not identify the causal contribution of HPF continuation alon
 ## Verify the exact benchmark inputs (no compilation necessary)
 
 ```bash
-python3 tools/check\\\_inputs.py
-python3 tools/verify\\\_generators.py
+python3 tools/check_inputs.py
+python3 tools/verify_generators.py
 ```
 
 The second command recreates the 15 anchored, five newly generated QKP,
@@ -42,88 +42,62 @@ verifies their archived bytes; do not claim regeneration from a missing script.
 
 ## Re-run solvers on Ubuntu / WSL2
 
-Install prerequisites: `sudo apt update \\\&\\\& sudo apt install -y build-essential python3 libboost-graph-dev`.
+Install prerequisites: `sudo apt update && sudo apt install -y build-essential python3 libboost-graph-dev`.
 
 ```bash
 cd experiments/anchored
 bash build.sh
-python3 validate\\\_small.py
-python3 run\\\_benchmark.py
+python3 validate_small.py
+python3 run_benchmark.py
 
 cd ../qkp
 bash build.sh
 python3 validate.py
-python3 run\\\_comparison.py
+python3 run_comparison.py
 
 cd ../hypergraphs
 bash build.sh
 python3 validate.py
 python3 bench.py 3
 
-cd ../seed\\\_sweep
+cd ../seed_sweep
 bash build.sh
-python3 seed\\\_sweep.py --validate
-python3 seed\\\_sweep.py 3
+python3 seed_sweep.py --validate
+python3 seed_sweep.py 3
 ```
 
 The seed sweep contains 252 timed subprocess executions at 3 repetitions and may
 require a substantial local run. Times will vary with hardware and system load.
 The generators overwrite `instances/` and create `results/`; original archived
-summary, raw trials, logs and metadata are retained in `reference\\\_results/`.
+summary, raw trials, logs and metadata are retained in `reference_results/`.
 Reference data must never be silently overwritten by a rerun.
 
-For real data download source ZIPs from Cornell (see `docs/papers\\\_and\\\_sources.md`).
-Use `experiments/real/preprocess\\\_real.py` with `--dataset`, `--source`,
+For real data download source ZIPs from Cornell (see `docs/papers_and_sources.md`).
+Use `experiments/real/preprocess_real.py` with `--dataset`, `--source`,
 `--out`, `--seed-size 200`, and `--random-seed 20261019`; use the
 recorded seed sets/manifests to verify the processed inputs. The upstream
 archives are not shipped here because redistributability has not been
-verified. The original real-data README was preserved in the experiment folder.
+verified. See the updated real-data README in the experiment folder.
 
 ## Files and release policy
 
-* `manifests/input\\\_sha256.csv`: hashes of all synthetic inputs.
-* `manifests/generation\\\_audit.csv`: verified generator parameters and checksums.
-* `manifests/source\\\_archive\\\_sha256.csv`: checksums of the input experiment packages.
-* `docs/Graph\\\_Generation\\\_and\\\_Reproducibility.tex/.pdf`: explanatory manuscript.
+* `manifests/input_sha256.csv`: hashes of all synthetic inputs.
+* `manifests/generation_audit.csv`: verified generator parameters and checksums.
+* `manifests/source_archive_sha256.csv`: checksums of the input experiment packages.
+* `docs/Graph_Generation_and_Reproducibility.tex/.pdf`: explanatory manuscript.
 * `LICENSES/`: UC Regents source notice and licensing guidance.
 
-**Before publishing:** review licensing and contributor permissions; add approved
-coauthor credits, `CITATION.cff`, a repository-wide license only where rights
-permit, and a GitHub Release linked to a Zenodo DOI. Do not publish this
-prototype package unchanged without checking third-party source and data terms.
+## Copyright and licensing
 
-\## Copyright and licensing
+This is a mixed-license reproducibility repository. Original IPC/HPF code retains the 2024 UC Regents license; Julia reference excerpts retain Yufan Huang's 2023 MIT notice; specified independent C++ programs retain CC0 1.0 notices. Original 2026 contributions owned by Dorit S. Hochbaum are licensed under MIT to the extent described in `NOTICE.md`.
 
+The 76 explicitly listed synthetic data files (including all 13 QKP inputs) are licensed under CC BY 4.0 to the extent of the licensor's rights. See [dataset license](LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md), [manifest](manifests/cc_by_4_0_synthetic_data.csv), and [component licenses](LICENSES/COMPONENT_LICENSES.md). Real-data-derived records and original Cornell datasets are not included in this grant. The original Cornell archives are not bundled.
 
+## Additional reproducibility material
 
-\## Copyright and licensing
-
-
-
-This is a mixed-license reproducibility repository. Original IPC/HPF code
-
-remains under the 2024 UC Regents research/nonprofit license; third-party
-
-Julia reference excerpts retain Yufan Huang's 2023 MIT attribution; specified
-
-independent C++ benchmarks retain their existing CC0 1.0 declarations.
-
-Original 2026 benchmark programs and documentation owned by Dorit S. Hochbaum
-
-are licensed under MIT to the extent identified in `NOTICE.md`. The 68 specifically listed original synthetic dataset files are licensed
-
-under \*\*CC BY 4.0\*\* (see `LICENSES/CC\_BY\_4\_0\_SYNTHETIC\_DATA.md` and
-
-`manifests/cc\_by\_4\_0\_synthetic\_data.csv`). Eight older QKP inputs and
-
-real-data-derived material are excluded pending provenance review. See
-
-`NOTICE.md` and `LICENSES/COMPONENT\_LICENSES.md` for details.
-
-
-### Additional reproducibility material
-
-- `experiments/trivago_hy_hgv/`: exact archived Hy/HGV four-way experiment corresponding to Tables 5–6, including IPC and IMC sources, timing records and input checksums. Obtain the Cornell data externally; instructions are in that folder.
+- `experiments/trivago_hy_hgv/`: archived four-way Hy/HGV comparison corresponding to Tables 5â€“6, including IPC and IMC sources, timing records and input checksums. Obtain the Cornell data externally; see the experiment README.
 - `docs/IPC_SOURCE_PROVENANCE.md`: IPC Version 1.0 and adaptation provenance, with source checksums.
-- `docs/QKP_FIXED_INPUTS_PROVENANCE.md`: provenance of the eight fixed synthetic QKP benchmarks.
-- All inherited license terms remain in effect. The existing CC BY 4.0 whitelist is unchanged. The newly added IPC C sources are covered by their accompanying UC Regents license; other new source contributions are subject to the existing component-specific rights policy.
+- `docs/QKP_FIXED_INPUTS_PROVENANCE.md`: provenance of the eight fixed QKP inputs; original generators and random seeds were not recovered.
+- `CITATION.cff`: repository citation metadata.
+
+All inherited license terms remain in effect. Review third-party rights before public distribution; the historical audit is not legal clearance.

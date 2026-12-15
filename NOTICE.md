@@ -20,7 +20,7 @@ Some included source material is subject to separate third-party licenses. For e
 
 ## Benchmark inputs and external datasets
 
-The 68 identified original synthetic data files in [`manifests/cc_by_4_0_synthetic_data.csv`](manifests/cc_by_4_0_synthetic_data.csv) are made available under **CC BY 4.0** as described in [`LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md`](LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md). The eight archived older QKP inputs and real-dataset-derived records are **not** included in that license grant until their provenance and rights are confirmed. The original Walmart Trips and Trivago Clicks source archives are not distributed here; obtain them separately from their providers subject to their terms.
+The 76 identified original synthetic data files in [`manifests/cc_by_4_0_synthetic_data.csv`](manifests/cc_by_4_0_synthetic_data.csv) are made available under **CC BY 4.0** as described in [`LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md`](LICENSES/CC_BY_4_0_SYNTHETIC_DATA.md). The grant includes the eight fixed QKP inputs as authorized on December 14, 2026, to the extent of Dorit S. Hochbaum’s applicable rights. Real-dataset-derived records remain excluded from this grant. The original Walmart Trips and Trivago Clicks source archives are not distributed here; obtain them separately from their providers subject to their terms.
 
 ## Accompanying paper
 
