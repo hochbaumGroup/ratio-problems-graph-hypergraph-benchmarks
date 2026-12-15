@@ -1,0 +1,17 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_affinity": 0,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "boost": "#define BOOST_LIB_VERSION \"1_83\"",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "quota": "400000 100000",
+  "warmups": 1,
+  "repeats": 3,
+  "notes": "Serial pinned runs; shared virtual machine. Timing jobs restarted from checkpoints after tool execution limits. No other benchmark intentionally run concurrently.",
+  "completed_additional_cases": 20,
+  "retained_additional_runs": 240,
+  "reported_environment_matches_archive": true,
+  "run_protocol": "checkpointed serial runs, same solver binaries verified by SHA-256; no interrupted runs retained",
+  "warning": "Shared virtualized environment; retained older and newly completed cases collected in separate sessions. No new timings for the original 75 cases."
+}

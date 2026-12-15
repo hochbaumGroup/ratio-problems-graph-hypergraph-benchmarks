@@ -13,6 +13,40 @@ Includes **actual benchmark input files** and preserved raw result tables for fo
 synthetic experiment families, source code for their original generators and
 comparators, and audit information for two real Cornell hypergraph datasets.
 
+## IPC Version 2 — Revised ICAART manuscript
+
+The revised manuscript uses IPC Version 2 (V2).
+
+**[IPC V2 software and reproducibility instructions](experiments/ipc_v2/README.md)**
+
+The V2 package includes:
+
+- Ordinary graph and hypergraph IPC V2 source code.
+- All 95 experimental configurations.
+- All 1,252 solver executions, including 939 timed runs.
+- Running time and peak memory measurements.
+- Comparisons with IPC V1, IMC and LMC.
+- Input and source-code verification hashes.
+- Build scripts, benchmark scripts and figures.
+
+### Main experimental results
+
+- IPC V2 is faster and uses less memory than IMC in all 95 configurations.
+- IPC V2 is faster than LMC in all 28 seed-sweep configurations and uses less memory in 22.
+- IPC V2 never uses more measured peak memory than V1.
+
+### Reproduction and results
+
+- [Complete V2 instructions](experiments/ipc_v2/README.md)
+- [Consolidated results](experiments/ipc_v2/reference_results/comparison.csv)
+- [Detailed solver results](experiments/ipc_v2/reference_results/completed_summary.csv)
+- [Trivago formulation comparison](experiments/ipc_v2/reference_results/trivago_formulations_ipc2.csv)
+- [Seed-sweep figure](experiments/ipc_v2/figures/seed_sweep_four_panel.pdf)
+
+The original V1 software, experiments and release v1.0.0 remain preserved.
+
+## Historical Version 1 documentation
+
 ## What's here
 
 |Experiment|Input files|Generator|Source|Benchmark baseline|

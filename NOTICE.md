@@ -31,3 +31,7 @@ The manuscript citation, repository authorship, and component-specific licensing
 ## Publication check
 
 Before making the repository public, confirm the copyright ownership and license of each included script, third-party component, and archived input. Add clear per-file SPDX headers (`SPDX-License-Identifier: MIT`) to independently authored 2026 source files only after verifying that they are eligible for the MIT grant; do not add them to UC Regents-licensed or third-party source files.
+
+## IPC Version 2 update
+
+The two new IPC sources in `experiments/ipc_v2/src/` are adapted IPC/HPF software governed by the accompanying UC Regents notices. Preserve these notices in all copies and modifications. The original V1 sources and license scope are unchanged. The V2 measurement CSVs and new orchestration/plotting scripts are supplied for reproducibility; this update does not assign a new blanket license to them or to any real-data-derived materials. See `experiments/ipc_v2/README.md` for provenance and reproduction details. Confirm publication rights for new materials before release.
